@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="facebook-domain-verification" content="rddte4bry2id50t2xider08xcu4eyh" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Alfabetiza a tu hijo y transforma su caligrafía en tiempo récord con el Método Grafismo Fonético.">
+    <title>Método Grafismo Fonético - Alfabetización en Casa</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Meta Pixel Code -->
+    <script>
+        // Helper to generate unique Event ID
+        function generateEventId() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        // Helper to get Cookie
+        function getCookie(name) {
+            const value = `; ${document.cookie}`;
+            const parts = value.split(`; ${name}=`);
+            if (parts.length === 2) return parts.pop().split(';').shift();
+            return null;
+        }
+
+        // Helper to send CAPI event
+        function sendCapiEvent(eventName, eventId, eventData = {}, customData = {}) {
+            const payload = {
+                eventName: eventName,
+                eventId: eventId,
+                eventSourceUrl: window.location.href,
+                fbp: getCookie('_fbp'),
+                fbc: getCookie('_fbc'),
+                userData: eventData,
+                customData: customData
+            };
+
+            const url = '/api/facebook-event';
+
+            if (navigator.sendBeacon) {
+                const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+                navigator.sendBeacon(url, blob);
+            } else {
+                fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                    keepalive: true
+                }).catch(e => console.error('CAPI Error:', e));
+            }
+        }
+
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+
+        fbq('init', '856688817284368');
+
+        // Track PageView with EventID (Deduplication)
+        const pvEventId = generateEventId();
+        fbq('track', 'PageView', {}, { eventID: pvEventId });
+        sendCapiEvent('PageView', pvEventId);
+
+        // Global function to track Purchase (Deduplication)
+        // Call this when the purchase is confirmed or initiated
+        window.trackPurchase = function (value, currency) {
+            const pEventId = generateEventId();
+            const customData = { value: value || 7.99, currency: currency || 'USD' };
+
+            fbq('track', 'Purchase', customData, { eventID: pEventId });
+            sendCapiEvent('Purchase', pEventId, {}, customData);
+        };
+
+        // Attach listeners to CTA buttons
+        document.addEventListener('DOMContentLoaded', function () {
+            const buttons = document.querySelectorAll('.cta-button');
+            buttons.forEach(button => {
+                button.addEventListener('click', function () {
+                    // Track purchase on click (InitiateCheckout proxy)
+                    trackPurchase(7.99, 'USD');
+                });
+            });
+        });
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+            src="https://www.facebook.com/tr?id=856688817284368&ev=PageView&noscript=1" /></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="badge">📢 Para padres de niños de 2 a 12 años</span>
+                <h1 class="headline">¡Alfabetiza a tu hijo y transforma su caligrafía en <span class="highlight">tiempo
+                        récord</span> sin salir de casa!</h1>
+                <p class="subheadline">Descubre el <strong>Método Grafismo Fonético</strong>: El sistema paso a paso
+                    para que tu hijo lea con fluidez y mejore su letra en 30 días o menos, dedicando solo 15 minutos al
+                    día.</p>
+                <ul class="hero-bullets">
+                    <li>✅ Ideal para niños de 2 a 12 años.</li>
+                    <li>✅ Método lúdico: Aprender se siente como jugar.</li>
+                    <li>✅ Sin necesidad de ser maestro ni comprar materiales costosos.</li>
+                </ul>
+                <a href="https://pay.hotmart.com/D103633358C?off=3fan8ocg&checkoutMode=10" class="cta-button pulse"
+                    target="_blank" rel="noopener noreferrer">¡SÍ! QUIERO EL PACK DE ALFABETIZACIÓN AHORA</a>
+            </div>
+            <div class="hero-image">
+                <img src="images/hero.png" alt="Niño aprendiendo feliz en casa" width="1024" height="1024"
+                    fetchpriority="high">
+            </div>
+        </div>
+    </header>
+
+    <!-- Pain Section -->
+    <section class="pain-section">
+        <div class="container">
+            <div class="section-header center">
+                <h2>¿Sientes que tu hijo se está quedando atrás en la escuela?</h2>
+                <p class="subtitle">Muchos padres viven la misma frustración: ver que su hijo lucha por unir letras,
+                    tiene una caligrafía difícil de leer o simplemente se aburre y llora frente a los cuadernos
+                    tradicionales.</p>
+            </div>
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <div class="icon">😟</div>
+                    <h3>Frustración Diaria</h3>
+                    <p>Lucha constante para que haga la tarea sin llorar.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="icon">📱</div>
+                    <h3>Pantallas vs. Atención</h3>
+                    <p>Las pantallas están robando su atención y motivación.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="icon">🎓</div>
+                    <h3>Miedo al Futuro</h3>
+                    <p>Te preocupa que su falta de confianza afecte su futuro escolar.</p>
+                </div>
+            </div>
+            <div class="pain-conclusion center">
+                <p><strong>Sabemos que no tienes formación pedagógica (y no deberías necesitarla).</strong><br>El
+                    problema no es tu hijo, es el método aburrido de repetición. Es hora de cambiar la frustración por
+                    orgullo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mechanism Section -->
+    <section class="mechanism-section">
+        <div class="container">
+            <div class="mechanism-content">
+                <div class="text-content">
+                    <h2>Presentamos: El Método Grafismo Fonético En Casa</h2>
+                    <p>A diferencia de los libros escolares que solo piden "copiar y repetir", nuestro sistema
+                        <strong>hackea el cerebro del niño</strong> conectando tres canales de aprendizaje simultáneos:
+                    </p>
+                    <ul class="mechanism-list">
+                        <li>
+                            <span class="mech-icon">✍️</span>
+                            <div>
+                                <strong>Movimiento Motor</strong>
+                                <p>Trazo correcto para una letra impecable.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="mech-icon">👂</span>
+                            <div>
+                                <strong>Sonido (Fonética)</strong>
+                                <p>Reconocimiento auditivo de las letras.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="mech-icon">👁️</span>
+                            <div>
+                                <strong>Asociación Visual</strong>
+                                <p>Imágenes que anclan el conocimiento.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <p class="final-note">Es la combinación perfecta para que el aprendizaje ocurra de forma natural,
+                        rápida y, sobre todo, divertida.</p>
+                </div>
+                <div class="image-content">
+                    <!-- Using happy mom image here as it fits the "learning at home" vibe -->
+                    <img src="images/happy_mom.png" alt="Madre e hijo celebrando el aprendizaje" loading="lazy"
+                        width="1024" height="1024">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stack Section -->
+    <section class="stack-section">
+        <div class="container">
+            <h2 class="center">Lo que recibirás hoy mismo en tu correo</h2>
+            <p class="center subtitle">(Formato PDF Imprimible)</p>
+
+            <div class="stack-display">
+                <div class="stack-image">
+                    <img src="images/bundle.png" alt="Pack Completo Grafismo Fonético" loading="lazy" width="1024"
+                        height="1024">
+                </div>
+                <div class="stack-list">
+                    <div class="stack-item">
+                        <h3>📖 Cuadernillo "Grafismos Fonéticos"</h3>
+                        <p>El núcleo para dominar los trazos y sonidos.</p>
+                    </div>
+                    <div class="stack-item">
+                        <h3>🎨 Aprendamos el Alfabeto con Dibujos</h3>
+                        <p>Para una asociación visual instantánea.</p>
+                    </div>
+                    <div class="stack-item">
+                        <h3>🧩 Descifrando las Palabras</h3>
+                        <p>El puente hacia la lectura fluida.</p>
+                    </div>
+                    <div class="stack-item">
+                        <h3>⏰ Las Horas del Alfabeto</h3>
+                        <p>Práctica constante con sentido lógico.</p>
+                    </div>
+                    <div class="stack-item highlight-item">
+                        <h3>👨‍👩‍👧‍👦 Guía para Padres</h3>
+                        <p>El manual "sin estrés" para guiar a tu hijo en 15 minutos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bonus Section -->
+    <section class="bonus-section">
+        <div class="container">
+            <h2 class="center">🎁 Si ordenas hoy, te llevas estos 5 Regalos Exclusivos (GRATIS)</h2>
+            <div class="bonus-grid">
+                <div class="bonus-card">
+                    <div class="bonus-tag">BONO 1</div>
+                    <img src="images/bono1.png" alt="Mundo de Cuentos" class="bonus-img" loading="lazy" width="447"
+                        height="559">
+                    <h3>Mundo de Cuentos</h3>
+                    <p>Para pasar de las letras a la lectura de textos cortos.</p>
+                </div>
+                <div class="bonus-card">
+                    <div class="bonus-tag">BONO 2</div>
+                    <img src="images/bono2.png" alt="Ejercicios de Coordinación Motora" class="bonus-img" loading="lazy"
+                        width="447" height="559">
+                    <h3>Ejercicios de Coordinación Motora</h3>
+                    <p>El secreto para eliminar la "letra fea".</p>
+                </div>
+                <div class="bonus-card">
+                    <div class="bonus-tag">BONO 3</div>
+                    <img src="images/bono3.png" alt="Matemática Divertida" class="bonus-img" loading="lazy" width="447"
+                        height="559">
+                    <h3>Matemática Divertida</h3>
+                    <p>Porque los números también pueden ser un juego.</p>
+                </div>
+                <div class="bonus-card">
+                    <div class="bonus-tag">BONO 4</div>
+                    <img src="images/bono4.png" alt="Tu Primera Clase de Inglés" class="bonus-img" loading="lazy"
+                        width="447" height="559">
+                    <h3>Tu Primera Clase de Inglés</h3>
+                    <p>Dale una ventaja competitiva desde pequeño.</p>
+                </div>
+                <div class="bonus-card">
+                    <div class="bonus-tag">BONO 5</div>
+                    <img src="images/bono5.png" alt="El ABC Ilustrado" class="bonus-img" loading="lazy" width="447"
+                        height="559">
+                    <h3>El ABC Ilustrado (Recorte y Pega)</h3>
+                    <p>Para los niños que se aburren rápido.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carousel Section -->
+    <section class="carousel-section">
+        <div class="container">
+            <h2 class="center">Mira algunos ejemplos del material por dentro</h2>
+            <div class="carousel-container">
+                <div class="carousel-track">
+                    <div class="carousel-slide">
+                        <img src="images/fotocarrusel1.png" alt="Ejemplo de Trazos Básicos" loading="lazy" width="516"
+                            height="731">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="images/fotocarrusel2.png" alt="Ejemplo de Letras Divertidas" loading="lazy"
+                            width="595" height="830">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="images/fotocarrusel3.png" alt="Ejemplo de Asociación" loading="lazy" width="577"
+                            height="792">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="images/fotocarrusel4.png" alt="Ejemplo de Palabras" loading="lazy" width="578"
+                            height="815">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="images/fotocarrusel5.png" alt="Ejemplo de Oraciones" loading="lazy" width="586"
+                            height="798">
+                    </div>
+                </div>
+                <button class="carousel-button prev">❮</button>
+                <button class="carousel-button next">❯</button>
+                <div class="carousel-nav">
+                    <!-- Dots will be generated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="center">Lo que dicen las madres que ya probaron el método</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="quote">"Mi hijo de 7 años odiaba hacer la tarea porque nadie le entendía la letra. Desde
+                        que empezamos con los Grafismos Fonéticos, él mismo me pide sus hojas para practicar. ¡Su
+                        maestra no puede creer el cambio en su caligrafía!"</p>
+                    <div class="author">
+                        <img src="images/testimonio1.jpg" alt="Mariana R." class="avatar" loading="lazy" width="972"
+                            height="1296">
+                        <span>Mariana R.</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"Pensé que al ser un PDF mi hija se aburriría, pero los dibujos y la forma en que
+                        asocia los sonidos la mantienen súper concentrada. ¡Ya está leyendo sus primeras frases sola!"
+                    </p>
+                    <div class="author">
+                        <img src="images/testimonio2.jpg" alt="Carolina L." class="avatar" loading="lazy" width="900"
+                            height="1200">
+                        <span>Carolina L.</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"¡Increíble! Mi hijo pasó de odiar escribir a pedirme sus hojas de Grafismo
+                        Fonético. En solo 2 semanas su letra es mucho más clara y ya empieza a leer palabras solo."</p>
+                    <div class="author">
+                        <img src="images/testimonio3.jpg" alt="Laura M." class="avatar" loading="lazy" width="720"
+                            height="1184">
+                        <span>Laura M.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer Section -->
+    <section id="offer" class="offer-section">
+        <div class="container offer-container">
+            <div class="offer-box">
+                <div class="offer-header">
+                    <h3>OFERTA ESPECIAL HOY</h3>
+                </div>
+                <div class="offer-body">
+                    <p class="value-text">Todo este material valorado en más de <span class="crossed">$80</span>...</p>
+                    <p class="small-text">(Si pagaras libros por separado o clases particulares)</p>
+
+                    <div class="price-container">
+                        <p>Consíguelo HOY por una inversión única de:</p>
+                        <div class="price">SOLO $7.99</div>
+                    </div>
+
+                    <div class="countdown-box">
+                        <p class="discount-alert">⚠️ ¡Aprovecha con el <strong>80% de Descuento!</strong></p>
+                        <div id="timer" class="timer-display">15:00</div>
+                    </div>
+
+                    <a href="https://pay.hotmart.com/D103633358C?off=3fan8ocg&checkoutMode=10"
+                        class="cta-button big-cta pulse" target="_blank" rel="noopener noreferrer">¡QUIERO MI PACK DE
+                        GRAFISMO FONÉTICO AHORA!</a>
+
+                    <div class="guarantee">
+                        <div class="guarantee-icon">🛡️</div>
+                        <p><strong>Garantía Total de 15 Días:</strong> Si en 15 días no notas a tu hijo más motivado,
+                            con trazos más firmes o simplemente el material no supera tus expectativas, te devolvemos el
+                            100% de tu dinero. Sin preguntas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="center">Preguntas Frecuentes</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">¿Cómo recibo el material?</button>
+                    <div class="faq-answer">
+                        <p>Recibirás un enlace de descarga en tu correo inmediatamente tras el pago.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿Para qué edades es?</button>
+                    <div class="faq-answer">
+                        <p>Niños de 2 a 10 años (alfabetización y refuerzo de caligrafía).</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿Debo ser maestro?</button>
+                    <div class="faq-answer">
+                        <p>No, la Guía para Padres te indica qué hacer paso a paso.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿El pago es seguro?</button>
+                    <div class="faq-answer">
+                        <p>Sí, utilizamos plataformas con seguridad bancaria encriptada.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container center">
+            <p>&copy; 2026 Método Grafismo Fonético. Todos los derechos reservados.</p>
+            <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 1rem;">Este sitio no es parte del sitio web de
+                Facebook o Meta Platforms, Inc. Además, este sitio no está respaldado por Facebook de ninguna manera.
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
